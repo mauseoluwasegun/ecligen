@@ -66,19 +66,34 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CopyButton } from "@/components/copy-button";
+import { useChatFont } from "@/hooks/use-chat-font";
 
 const renameFormSchema = z.object({
   title: z.string().min(1, "Title is required").max(100, "Title is too long"),
 });
 
-export function Chats() {
+interface ChatsProps {
+  searchQuery?: string;
+}
+
+export function Chats({ searchQuery = "" }: ChatsProps) {
   const chatsQuery = useQuery(api.chat.getChats)!;
+  const chatFontClass = useChatFont();
 
   const groupedChats = React.useMemo(() => {
     if (!chatsQuery || chatsQuery.data?.length === 0) return [];
 
+    // Filter chats based on search query
+    const filteredChats = searchQuery
+      ? chatsQuery.data?.filter((chat) =>
+          chat.title.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+      : chatsQuery.data;
+
+    if (!filteredChats || filteredChats.length === 0) return [];
+
     const groups: { date: string; chats: Doc<"chat">[] }[] = [];
-    chatsQuery.data?.forEach((chat) => {
+    filteredChats.forEach((chat) => {
       let date = format(chat._creationTime, "PPP");
       //if today or yesterday, use "Today" or "Yesterday"
       const today = new Date();
@@ -105,11 +120,11 @@ export function Chats() {
     return groups.sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
     );
-  }, [chatsQuery]);
+  }, [chatsQuery, searchQuery]);
 
   if (!chatsQuery) {
     return (
-      <SidebarGroup>
+      <SidebarGroup className={chatFontClass}>
         <SidebarGroupLabel>Recent</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
@@ -128,7 +143,7 @@ export function Chats() {
 
   if (chatsQuery.data.length === 0) {
     return (
-      <SidebarGroup>
+      <SidebarGroup className={chatFontClass}>
         <SidebarGroupLabel>Recent</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
@@ -141,15 +156,32 @@ export function Chats() {
     );
   }
 
+  if (groupedChats.length === 0 && searchQuery) {
+    return (
+      <SidebarGroup className={chatFontClass}>
+        <SidebarGroupLabel>Search Results</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem className="p-2 text-sm font-medium text-muted-foreground">
+              No conversations found for "{searchQuery}"
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    );
+  }
+
   return (
     <>
       {groupedChats.map((groupChat) => (
-        <SidebarGroup key={groupChat.date}>
-          <SidebarGroupLabel>{groupChat.date}</SidebarGroupLabel>
+        <SidebarGroup key={groupChat.date} className={chatFontClass}>
+          <SidebarGroupLabel>
+            {searchQuery ? "Search Results" : groupChat.date}
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {groupChat.chats.map((chat) => (
-                <ChatItem key={chat._id} chat={chat} />
+                <ChatItem key={chat._id} chat={chat} searchQuery={searchQuery} />
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
@@ -161,15 +193,35 @@ export function Chats() {
 
 type ChatItemProps = {
   chat: Doc<"chat">;
+  searchQuery?: string;
 };
 
-function ChatItem({ chat }: ChatItemProps) {
+function ChatItem({ chat, searchQuery }: ChatItemProps) {
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [renameDialogOpen, setRenameDialogOpen] = useState(false);
   const [shareDialogOpen, setShareDialogOpen] = useState(false);
   const [shareLink, setShareLink] = useState("Generate the link");
+  const chatFontClass = useChatFont();
+
+  // Function to highlight search terms in the title
+  const highlightSearchTerm = (title: string, searchTerm: string) => {
+    if (!searchTerm) return title;
+
+    const regex = new RegExp(`(${searchTerm})`, 'gi');
+    const parts = title.split(regex);
+
+    return parts.map((part, index) =>
+      regex.test(part) ? (
+        <mark key={index} className="bg-yellow-200 dark:bg-yellow-800 rounded px-0.5">
+          {part}
+        </mark>
+      ) : (
+        part
+      )
+    );
+  };
 
   const { isMobile } = useSidebar();
   const [loading, setLoading] = useState(false);
@@ -247,12 +299,15 @@ function ChatItem({ chat }: ChatItemProps) {
           asChild
           className={cn(
             params.id === chat._id &&
-              "bg-sidebar-accent text-sidebar-accent-foreground"
+              "bg-sidebar-accent text-sidebar-accent-foreground",
+            chatFontClass
           )}
         >
           <Link href={`/chat/${chat._id}`}>
             {chat.branched && <IconGitBranch />}
-            <span className="truncate">{chat.title}</span>
+            <span className="truncate">
+              {highlightSearchTerm(chat.title, searchQuery || "")}
+            </span>
           </Link>
         </SidebarMenuButton>
 

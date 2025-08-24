@@ -81,7 +81,7 @@ function PromptInput({
       >
         <div
           className={cn(
-            "border-input bg-background rounded-3xl border shadow-xs",
+            "border-input bg-background rounded-2xl border shadow-xs",
             className
           )}
         >
@@ -104,17 +104,34 @@ function PromptInputTextarea({
 }: PromptInputTextareaProps) {
   const { value, setValue, maxHeight, onSubmit, disabled } = usePromptInput();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Handle responsive behavior
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 640); // sm breakpoint
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     if (disableAutosize) return;
 
     if (!textareaRef.current) return;
     textareaRef.current.style.height = "auto";
+
+    // Responsive max height calculation
+    // Mobile: 50px, Desktop: 60px (matches CSS classes)
+    const maxTextareaHeight = isMobile ? 50 : 60;
+
     textareaRef.current.style.height =
       typeof maxHeight === "number"
-        ? `${Math.min(textareaRef.current.scrollHeight, maxHeight)}px`
-        : `min(${textareaRef.current.scrollHeight}px, ${maxHeight})`;
-  }, [value, maxHeight, disableAutosize]);
+        ? `${Math.min(textareaRef.current.scrollHeight, Math.min(maxHeight, maxTextareaHeight))}px`
+        : `min(${textareaRef.current.scrollHeight}px, ${maxHeight}, ${maxTextareaHeight}px)`;
+  }, [value, maxHeight, disableAutosize, isMobile]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {

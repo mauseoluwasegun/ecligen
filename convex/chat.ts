@@ -15,6 +15,7 @@ export const createChat = mutation({
           parts: schema.tables.message.validator.fields.parts,
           attachments: schema.tables.message.validator.fields.attachments,
           id: v.string(),
+          generatedByModel: v.optional(v.string()),
         })
       )
     ),
@@ -52,6 +53,7 @@ export const createChat = mutation({
           userId: user._id,
           attachments: message.attachments || [],
           id: message.id,
+          generatedByModel: message.generatedByModel,
         });
       }
     }
@@ -254,6 +256,81 @@ export const getSharedChatWithMessages = query({
       success: true,
       data: { chat, messages },
       message: "Shared chat retrieved",
+    };
+  },
+});
+
+export const forkSharedChat = mutation({
+  args: { shareId: v.string() },
+  handler: async (ctx, { shareId }) => {
+    const userId = await getAuthUserId(ctx);
+
+    if (!userId) {
+      return { success: false, message: "User not authenticated" };
+    }
+
+    const user = await ctx.db.get(userId as Id<"users">);
+    if (!user) {
+      return { success: false, message: "User not found" };
+    }
+
+    // Get the shared chat
+    const originalChat = await ctx.db
+      .query("chat")
+      .withIndex("by_shareId", (q) => q.eq("shareId", shareId))
+      .first();
+
+    if (!originalChat) {
+      return { success: false, message: "Shared chat not found" };
+    }
+
+    // Prevent users from forking their own chats
+    if (originalChat.userId === userId) {
+      return { success: false, message: "Cannot fork your own chat" };
+    }
+
+    // Get the shared messages (up to the lastSharedMessageId)
+    const lastSharedMessage = await ctx.db.get(originalChat.lastSharedMessageId as Id<"message">);
+
+    if (!lastSharedMessage) {
+      return { success: false, message: "No shared messages found" };
+    }
+
+    const sharedMessages = await ctx.db
+      .query("message")
+      .withIndex("by_chatId", (q) => q.eq("chatId", originalChat._id))
+      .filter((q) => q.lte(q.field("_creationTime"), lastSharedMessage._creationTime))
+      .order("asc")
+      .collect();
+
+    if (sharedMessages.length === 0) {
+      return { success: false, message: "No messages to fork" };
+    }
+
+    // Create a new chat for the user
+    const forkedChatId = await ctx.db.insert("chat", {
+      title: `Forked: ${originalChat.title}`,
+      userId: user._id,
+      branched: true, // Mark as branched/forked
+    });
+
+    // Copy all shared messages to the new chat
+    for (const message of sharedMessages) {
+      await ctx.db.insert("message", {
+        content: message.content,
+        role: message.role,
+        parts: message.parts,
+        attachments: message.attachments,
+        chatId: forkedChatId,
+        id: crypto.randomUUID(), // Generate new ID for the forked message
+        generatedByModel: message.generatedByModel,
+      });
+    }
+
+    return {
+      success: true,
+      data: { chatId: forkedChatId },
+      message: "Chat forked successfully",
     };
   },
 });

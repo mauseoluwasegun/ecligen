@@ -4,6 +4,7 @@ import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
+import { createMistral } from "@ai-sdk/mistral";
 import {
   modelsIds,
   modelsConfig,
@@ -23,6 +24,7 @@ const isProviderSupported = (provider: Provider): boolean => {
     "anthropic",
     "openai",
     "runware",
+    "mistral",
   ];
   return supportedProviders.includes(provider);
 };
@@ -79,6 +81,11 @@ const createModel = (config: ModelConfig, providedApiKey?: string) => {
       const anthropic = createAnthropic({ apiKey });
       return anthropic(config.model);
     }
+    case "mistral": {
+      console.log(`Using Mistral model: ${config.modelName}`);
+      const mistral = createMistral({ apiKey });
+      return mistral(config.model);
+    }
     default:
       throw new Error(
         `Unsupported provider: ${config.provider}. Make sure to install the required @ai-sdk package.`
@@ -87,9 +94,15 @@ const createModel = (config: ModelConfig, providedApiKey?: string) => {
 };
 
 export const getModel = (model?: Models, apiKey?: string) => {
-  const selectedModel = model || modelsIds["gemini-2.0-flash"];
+  let selectedModel = model || modelsIds["gemini-2.0-flash"];
 
-  const config = modelsConfig[selectedModel];
+  // Fallback for deprecated or invalid models
+  let config = modelsConfig[selectedModel];
+  if (!config) {
+    console.warn(`Model configuration not found for: ${selectedModel}, falling back to gemini-2.0-flash`);
+    selectedModel = modelsIds["gemini-2.0-flash"];
+    config = modelsConfig[selectedModel];
+  }
 
   if (!config) {
     throw new Error(`Model configuration not found for: ${selectedModel}`);

@@ -9,6 +9,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-geist: var(--font-geist-sans);
+  --font-geist-mono: var(--font-geist-mono);
+  --font-fira-mono: var(--font-fira-mono);
+  --font-styrene: var(--font-styrene-b);
+  --font-space-grotesk: var(--font-space-grotesk);
+  --font-ibm-plex-sans: var(--font-ibm-plex-sans);
+  --font-open-sans: var(--font-open-sans);
+  --font-noto-sans-jp: var(--font-noto-sans-jp);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -38,10 +46,28 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-greeting-text: var(--greeting-text);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Font family classes */
+.font-space-grotesk {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-ibm-plex-sans {
+  font-family: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-open-sans {
+  font-family: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-noto-sans-jp {
+  font-family: var(--font-noto-sans-jp), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -88,7 +114,7 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.162 0.003 85.873);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -111,7 +137,7 @@
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.133 0.003 85.873);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
@@ -127,12 +153,57 @@
   --code-number: oklch(0.72 0 0);
   --selection: oklch(0.922 0 0);
   --selection-foreground: oklch(0.205 0 0);
+  --greeting-text: oklch(0.789 0.008 85.873);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
     @apply [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-muted-foreground/30 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground/50;
+  }
+
+  /* Enhanced scrollbar for sidebar content */
+  [data-sidebar="content"] {
+    /* Webkit browsers (Chrome, Safari, Edge) */
+    &::-webkit-scrollbar {
+      @apply w-3 h-3;
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-track {
+      @apply bg-transparent rounded-full;
+      margin: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      @apply bg-border/40 rounded-full;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      @apply bg-muted-foreground/50;
+    }
+
+    &:hover::-webkit-scrollbar-thumb {
+      @apply bg-muted-foreground/30;
+    }
+
+    &::-webkit-scrollbar-corner {
+      @apply bg-transparent;
+    }
+
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border) / 0.4) transparent;
+
+    &:hover {
+      scrollbar-color: hsl(var(--muted-foreground) / 0.3) hsl(var(--muted) / 0.1);
+    }
+
+    /* Ensure smooth scrolling */
+    scroll-behavior: smooth;
   }
 
   body {
@@ -219,4 +290,21 @@
   100% {
     opacity: 1;
   }
+}
+
+/* Chat Font Classes */
+.font-geist {
+  font-family: var(--font-geist);
+}
+
+.font-geist-mono {
+  font-family: var(--font-geist-mono);
+}
+
+.font-fira-mono {
+  font-family: var(--font-fira-mono);
+}
+
+.font-styrene {
+  font-family: var(--font-styrene);
 }

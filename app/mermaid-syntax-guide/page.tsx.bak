@@ -1,0 +1,324 @@
+"use client";
+
+import { MermaidFast } from "@/components/ui/mermaid-fast";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { IconAlertTriangle, IconCheck } from "@tabler/icons-react";
+
+export default function MermaidSyntaxGuidePage() {
+  const correctExamples = {
+    flowchart: `flowchart TD
+    A[Start] --> B{Decision}
+    B -- "Yes" --> C[Success]
+    B -- "No" --> D[Error]
+    C --> E[End]
+    D --> E`,
+
+    erDiagram: `erDiagram
+    User ||--o{ Post : "creates"
+    User ||--o{ Comment : "writes"
+    Post ||--o{ Comment : "has"
+    Category ||--o{ Post : "contains"`,
+
+    classDiagram: `classDiagram
+    class User {
+        +String name
+        +String email
+        +login()
+        +logout()
+    }
+    class Post {
+        +String title
+        +String content
+        +publish()
+    }
+    User ||--o{ Post : "creates"`,
+
+    sequenceDiagram: `sequenceDiagram
+    participant User
+    participant App
+    participant API
+    participant DB
+    
+    User->>App: Request
+    App->>API: Call
+    API->>DB: Query
+    DB-->>API: Data
+    API-->>App: Response
+    App-->>User: Result`,
+
+    stateDiagram: `stateDiagram-v2
+    [*] --> Loading
+    Loading --> Success : "data loaded"
+    Loading --> Error : "failed"
+    Success --> [*]
+    Error --> Loading : "retry"
+    Error --> [*] : "give up"`
+  };
+
+  const commonErrors = [
+    {
+      type: "ER Diagram",
+      wrong: `Member : issued to`,
+      correct: `Member ||--o{ Card : "issued to"`,
+      explanation: "ER relationships need proper cardinality syntax"
+    },
+    {
+      type: "Flowchart Labels",
+      wrong: `A -->|Yes| B`,
+      correct: `A -->|"Yes"| B`,
+      explanation: "Use quoted labels within pipes for edge text"
+    },
+    {
+      type: "Mixed Syntax",
+      wrong: `User -|| Post`,
+      correct: `User ||--o{ Post : "creates"`,
+      explanation: "Don't mix ER and other diagram syntaxes"
+    },
+    {
+      type: "Comments",
+      wrong: `A --> B %% This is a comment`,
+      correct: `A --> B`,
+      explanation: "Comments break parsing - remove them"
+    }
+  ];
+
+  return (
+    <div className="container mx-auto p-6 space-y-6">
+      <div className="text-center space-y-4">
+        <h1 className="text-3xl font-bold">📊 Mermaid Syntax Guide</h1>
+        <p className="text-muted-foreground">
+          Comprehensive reference for error-free Mermaid diagrams
+        </p>
+        
+        <div className="flex justify-center gap-3 flex-wrap">
+          <Badge variant="secondary">✅ Tested Syntax</Badge>
+          <Badge variant="secondary">🚫 Error Prevention</Badge>
+          <Badge variant="secondary">🎯 LLM Optimized</Badge>
+        </div>
+      </div>
+
+      <Alert variant="destructive">
+        <IconAlertTriangle className="h-4 w-4" />
+        <AlertDescription>
+          <strong>Critical:</strong> The error "Parse error on line 25: Member : issued to" indicates incorrect ER diagram syntax.
+          Always use proper cardinality notation like <code>Entity1 ||--o{"{"} Entity2 : "relationship"</code>
+        </AlertDescription>
+      </Alert>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>🚫 Common Syntax Errors & Fixes</CardTitle>
+          <CardDescription>These patterns cause parse errors and must be avoided</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {commonErrors.map((error, index) => (
+              <div key={index} className="border rounded-lg p-4">
+                <h4 className="font-semibold mb-2 text-red-600">❌ {error.type}</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <p className="text-sm font-medium text-red-600 mb-1">Wrong (Causes Error):</p>
+                    <pre className="bg-red-50 dark:bg-red-950 p-2 rounded text-xs">{error.wrong}</pre>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-green-600 mb-1">Correct:</p>
+                    <pre className="bg-green-50 dark:bg-green-950 p-2 rounded text-xs">{error.correct}</pre>
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground mt-2">{error.explanation}</p>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <IconCheck className="h-5 w-5 text-green-600" />
+              Flowchart (Correct)
+            </CardTitle>
+            <CardDescription>Proper arrow and label syntax</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <MermaidFast
+              definition={correctExamples.flowchart}
+              title="Flowchart Example"
+              showToolbar={true}
+            />
+            <div className="mt-3 text-xs">
+              <p className="font-medium text-green-600">✅ Key Points:</p>
+              <ul className="text-muted-foreground mt-1 space-y-1">
+                <li>• Use <code>--</code> for arrows</li>
+                <li>• Labels in quotes: <code>-- "Yes" --></code></li>
+                <li>• No pipe syntax: <code>-->|label|</code></li>
+              </ul>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <IconCheck className="h-5 w-5 text-green-600" />
+              ER Diagram (Correct)
+            </CardTitle>
+            <CardDescription>Proper entity relationship syntax</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <MermaidFast
+              definition={correctExamples.erDiagram}
+              title="ER Diagram Example"
+              showToolbar={true}
+            />
+            <div className="mt-3 text-xs">
+              <p className="font-medium text-green-600">✅ Key Points:</p>
+              <ul className="text-muted-foreground mt-1 space-y-1">
+                <li>• Cardinality: <code>||</code> (one), <code>o|</code> (zero-one), <code>}|</code> (many)</li>
+                <li>• Relationship: <code>--</code> (non-identifying), <code>==</code> (identifying)</li>
+                <li>• Format: <code>Entity1 ||--o{"{"} Entity2 : "relationship"</code></li>
+              </ul>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <IconCheck className="h-5 w-5 text-green-600" />
+              Class Diagram (Correct)
+            </CardTitle>
+            <CardDescription>Proper class and relationship syntax</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <MermaidFast
+              definition={correctExamples.classDiagram}
+              title="Class Diagram Example"
+              showToolbar={true}
+            />
+            <div className="mt-3 text-xs">
+              <p className="font-medium text-green-600">✅ Key Points:</p>
+              <ul className="text-muted-foreground mt-1 space-y-1">
+                <li>• Methods: <code>+methodName()</code></li>
+                <li>• Properties: <code>+Type propertyName</code></li>
+                <li>• Can use ER-style relationships</li>
+              </ul>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <IconCheck className="h-5 w-5 text-green-600" />
+              Sequence Diagram (Correct)
+            </CardTitle>
+            <CardDescription>Proper message flow syntax</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <MermaidFast
+              definition={correctExamples.sequenceDiagram}
+              title="Sequence Diagram Example"
+              showToolbar={true}
+            />
+            <div className="mt-3 text-xs">
+              <p className="font-medium text-green-600">✅ Key Points:</p>
+              <ul className="text-muted-foreground mt-1 space-y-1">
+                <li>• Sync calls: <code>-&gt;&gt;</code></li>
+                <li>• Async returns: <code>--&gt;&gt;</code></li>
+                <li>• Participants defined first</li>
+              </ul>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>📋 Syntax Checklist</CardTitle>
+          <CardDescription>Verify your diagrams before using</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h4 className="font-semibold mb-3 text-green-600">✅ Always Use</h4>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-start gap-2">
+                  <span className="text-green-600">•</span>
+                  <span><code>--</code>, <code>--></code>, <code>-.->></code>, <code>==></code> for arrows</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-green-600">•</span>
+                  <span><code>A -- "label" --> B</code> for labeled edges</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-green-600">•</span>
+                  <span><code>Entity1 ||--o{"{"} Entity2 : "rel"</code> for ER</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-green-600">•</span>
+                  <span>Proper cardinality symbols: <code>||</code>, <code>o|</code>, <code>}|</code></span>
+                </li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-3 text-red-600">❌ Never Use</h4>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-start gap-2">
+                  <span className="text-red-600">•</span>
+                  <span><code>-->|label|</code> or <code>--|label|--</code></span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-red-600">•</span>
+                  <span><code>Member : issued to</code> (invalid ER syntax)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-red-600">•</span>
+                  <span><code>%% comments</code> in diagrams</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-red-600">•</span>
+                  <span>Mixed ER and class syntax in same diagram</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>🎯 LLM Integration Tips</CardTitle>
+          <CardDescription>Best practices for AI-generated diagrams</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4 text-sm">
+            <div>
+              <h4 className="font-semibold mb-2">For Prompt Engineering:</h4>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Always specify diagram type clearly (flowchart, erDiagram, etc.)</li>
+                <li>• Request "error-free Mermaid syntax" in prompts</li>
+                <li>• Ask for specific relationship types in ER diagrams</li>
+                <li>• Mention "no comments" for clean syntax</li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-2">For System Prompts:</h4>
+              <ul className="space-y-1 text-muted-foreground">
+                <li>• Include syntax rules in system instructions</li>
+                <li>• Provide correct examples for each diagram type</li>
+                <li>• Emphasize error-prone patterns to avoid</li>
+                <li>• Test with various diagram complexities</li>
+              </ul>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

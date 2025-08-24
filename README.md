@@ -52,15 +52,23 @@ Prompt Thing is a modern alternative to t3.chat that provides seamless access to
    # Convex (Required)
    NEXT_PUBLIC_CONVEX_URL=your_convex_url_here
    CONVEX_DEPLOY_KEY=your_convex_deploy_key_here
-   
+
    # Redis (Optional - enables resumable streams)
    REDIS_URL=redis://localhost:6379
-   
+
    # AI Providers (Add keys for models marked as "always" available)
-   GOOGLE_GENERATIVE_AI_API_KEY=your_google_key_here
-   
+   GOOGLE_API_KEY=your_google_key_here
+   OPENROUTER_API_KEY=your_openrouter_key_here  # Required for DeepSeek R1, Qwen3 235B A22B, and Kimi K2
+   MISTRAL_API_KEY=your_mistral_key_here
+
+   # Web Search (Required for search functionality)
+   TAVILY_API_KEY=your_tavily_key_here
+
    # Image Generation
    RUNWARE_API_KEY=your_runware_key_here
+
+   # Voice Features (Optional)
+   ELEVENLABS_API_KEY=your_elevenlabs_key_here
    ```
 
 4. **Start the development server**
@@ -85,10 +93,12 @@ Prompt Thing is a modern alternative to t3.chat that provides seamless access to
 
 | Provider | Models | Reasoning | BYOK Required |
 |----------|--------|-----------|---------------|
-| **Google Gemini** | Gemini 2.5 Pro Preview, 2.5 Flash Thinking, 2.5 Flash, 2.0 Flash Thinking, 2.0 Flash, 2.0 Flash Lite, 2.0 Pro | ✅ (Some) | Mixed |
+| **Google Gemini** | Gemini 2.5 Flash, 2.0 Flash, 2.0 Flash Lite | ❌ | ❌ |
+| **Google Gemini** | Gemini 2.5 Pro Preview, 2.5 Flash Thinking, 2.0 Flash Thinking, 2.0 Pro | ✅ | ✅ |
+| **OpenRouter** | DeepSeek R1, Qwen3 235B A22B, Gemma 3 27B | ✅ | ❌ |
+| **Mistral** | Mistral Large, Mistral Small, Codestral | ❌ | ❌ |
 | **OpenAI** | GPT-4.1 Nano, GPT-4.1, o3, o3 Mini | ✅ (o3 series) | ✅ |
 | **Anthropic** | Claude 4 Sonnet, Claude 4 Thinking, Claude 4 Opus, Claude 3.7 Sonnet Thinking, Claude 3.7 Sonnet, Claude 3.5 Sonnet | ✅ (Thinking/Opus) | ✅ |
-| **OpenRouter** | DeepSeek R1 | ✅ | ✅ |
 
 ### Image Generation Models
 
@@ -98,8 +108,26 @@ Prompt Thing is a modern alternative to t3.chat that provides seamless access to
 | **Runware** | Runware 101@1, 100@1 | Fast generation, cost-effective |
 
 > 🔑 **BYOK (Bring Your Own Key)** - Some models require you to provide your own API keys
-> 
+>
 > 🧠 **Reasoning Models** - Advanced models with enhanced problem-solving capabilities
+
+## 🔑 Getting API Keys
+
+To use the available models, you'll need to obtain API keys from the respective providers:
+
+### Required for Core Features
+- **Google AI Studio**: Get your free API key at [aistudio.google.com](https://aistudio.google.com)
+- **OpenRouter**: Get your API key at [openrouter.ai](https://openrouter.ai) (Required for DeepSeek R1 and Qwen3 235B A22B)
+- **Mistral**: Get your API key at [console.mistral.ai](https://console.mistral.ai)
+
+### Optional for Enhanced Features
+- **Tavily**: Get your API key at [tavily.com](https://tavily.com) (Required for web search)
+- **Runware**: Get your API key at [runware.ai](https://runware.ai) (Required for image generation)
+- **ElevenLabs**: Get your API key at [elevenlabs.io](https://elevenlabs.io) (Required for voice features)
+
+### For BYOK Models
+- **OpenAI**: Get your API key at [platform.openai.com](https://platform.openai.com)
+- **Anthropic**: Get your API key at [console.anthropic.com](https://console.anthropic.com)
 
 ## 🛠️ Development
 

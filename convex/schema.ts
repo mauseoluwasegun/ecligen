@@ -30,6 +30,8 @@ export default defineSchema({
       )
     ),
     storageIds: v.optional(v.array(v.id("_storage"))),
+    // Store the model that generated this message (for assistant messages)
+    generatedByModel: v.optional(v.string()),
   })
     .index("by_chatId", ["chatId"])
     .index("by_userId", ["userId"])

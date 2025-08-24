@@ -1,4 +1,4 @@
-import { Chat } from "@/components/chat";
+import { SharedChatLayout } from "@/components/shared-chat-layout";
 import { api } from "@/convex/_generated/api";
 import { convexAuthNextjsToken } from "@convex-dev/auth/nextjs/server";
 import { UIMessage } from "ai";
@@ -43,12 +43,17 @@ export default async function Share({
         parts: message.parts ? JSON.parse(message.parts) : [],
         experimental_attachments: message.attachments,
         createdAt: new Date(message._creationTime),
-      }) as UIMessage
+        // Add the generating model information
+        generatedByModel: message.generatedByModel,
+      }) as UIMessage & { generatedByModel?: string }
   );
 
   return (
-    <>
-      <Chat initialMessages={initialMessages} sharedChat />
-    </>
+    <SharedChatLayout
+      shareId={id}
+      initialMessages={initialMessages}
+      chatTitle={data.chat?.title || "Shared Conversation"}
+      isAuthenticated={!!token}
+    />
   );
 }

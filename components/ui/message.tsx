@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { Markdown } from "@/components/ui/markdown";
+import { useChatFont } from "@/hooks/use-chat-font";
 
 export type MessageProps = {
   children: React.ReactNode;
@@ -57,8 +58,11 @@ const MessageContent = ({
   className,
   ...props
 }: MessageContentProps) => {
+  const chatFontClass = useChatFont(); // SSR-safe font class
+
   const classNames = cn(
     "rounded-xl p-2 text-foreground bg-secondary prose break-words whitespace-normal",
+    chatFontClass,
     className
   );
 

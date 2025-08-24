@@ -34,7 +34,7 @@ export function Attachments({ files, setFiles }: AttachmentsProps) {
         <Button
           variant="outline"
           size="icon"
-          className={cn("rounded-full cursor-pointer")}
+          className={cn("w-[32.22px] h-8 rounded-lg cursor-pointer")}
         >
           <IconPaperclip />
         </Button>

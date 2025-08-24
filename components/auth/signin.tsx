@@ -17,16 +17,29 @@ export default function Signin() {
       <Card className="w-full max-w-md">
         <CardHeader className="flex flex-col items-center">
           <CardTitle className="w-full text-center text-xl font-semibold text-balance">
-            Welcome to Promptthing
+            Welcome to Incligen
           </CardTitle>
           <CardDescription>
             Continue with google or github to get started
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <GoogleAuth />
-            <GithubAuth />
+          <div className="space-y-3">
+            <AnonymousAuth />
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  Or continue with
+                </span>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <GoogleAuth />
+              <GithubAuth />
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -46,10 +59,35 @@ export default function Signin() {
   );
 }
 
+function AnonymousAuth() {
+  const { signIn } = useAuthActions();
+  const handleAnonymousAuth = async () => {
+    try {
+      await signIn("anonymous");
+    } catch (error) {
+      console.error("Anonymous signin error:", error);
+    }
+  };
+  return (
+    <Button
+      type="button"
+      className="w-full"
+      onClick={handleAnonymousAuth}
+    >
+      Continue as Guest
+    </Button>
+  );
+}
+
 function GoogleAuth() {
   const { signIn } = useAuthActions();
   const handleGoogleAuth = async () => {
-    await signIn("google");
+    try {
+      await signIn("google");
+    } catch (error) {
+      console.error("Google signin error:", error);
+      alert("Google sign-in is not configured. Please contact support or use guest access.");
+    }
   };
   return (
     <Button
@@ -89,7 +127,12 @@ function GithubAuth() {
   const { signIn } = useAuthActions();
 
   const handleGithubAuth = async () => {
-    await signIn("github");
+    try {
+      await signIn("github");
+    } catch (error) {
+      console.error("GitHub signin error:", error);
+      alert("GitHub sign-in is not configured. Please contact support or use guest access.");
+    }
   };
 
   return (
@@ -116,3 +159,7 @@ function GithubAuth() {
     </Button>
   );
 }
+
+
+
+

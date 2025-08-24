@@ -1,5 +1,7 @@
 import { ConvexAuthClientProvider } from "@/components/providers/convex-auth-client-provider";
 import { ConvexAuthServerProvider } from "@/components/providers/convex-auth-server-provider";
+import { ThemeProvider } from "next-themes";
+import { FontProvider } from "@/components/providers/font-provider";
 
 export function Providers({
   children,
@@ -8,7 +10,18 @@ export function Providers({
 }>) {
   return (
     <ConvexAuthServerProvider>
-      <ConvexAuthClientProvider>{children}</ConvexAuthClientProvider>
+      <ConvexAuthClientProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <FontProvider>
+            {children}
+          </FontProvider>
+        </ThemeProvider>
+      </ConvexAuthClientProvider>
     </ConvexAuthServerProvider>
   );
 }

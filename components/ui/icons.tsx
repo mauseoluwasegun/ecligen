@@ -150,6 +150,275 @@ export const Icons = {
       ></path>
     </svg>
   ),
+  mistral: (props: IconProps) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 256 256"
+      {...props}
+    >
+      <defs>
+        <linearGradient id="mistral-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FF7000" />
+          <stop offset="100%" stopColor="#FF9500" />
+        </linearGradient>
+      </defs>
+      <rect width="256" height="256" rx="60" fill="url(#mistral-gradient)" />
+      <path
+        fill="#FFFFFF"
+        d="M128 40c-48.6 0-88 39.4-88 88s39.4 88 88 88 88-39.4 88-88-39.4-88-88-88zm0 160c-39.8 0-72-32.2-72-72s32.2-72 72-72 72 32.2 72 72-32.2 72-72 72z"
+      />
+      <path
+        fill="#FFFFFF"
+        d="M128 80c-26.5 0-48 21.5-48 48s21.5 48 48 48 48-21.5 48-48-21.5-48-48-48zm0 80c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32z"
+      />
+      <circle cx="128" cy="128" r="16" fill="#FFFFFF" />
+    </svg>
+  ),
+  qwen: (props: IconProps) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 256 256"
+      {...props}
+    >
+      <defs>
+        <linearGradient id="qwen-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FF6B35" />
+          <stop offset="50%" stopColor="#F7931E" />
+          <stop offset="100%" stopColor="#FFD23F" />
+        </linearGradient>
+      </defs>
+      <rect width="256" height="256" rx="60" fill="url(#qwen-gradient)" />
+      <g fill="#FFFFFF">
+        {/* Stylized Q */}
+        <circle cx="128" cy="120" r="50" fill="none" stroke="#FFFFFF" strokeWidth="12" />
+        <path d="M160 150 L180 170" stroke="#FFFFFF" strokeWidth="12" strokeLinecap="round" />
+
+        {/* Modern accent elements */}
+        <circle cx="128" cy="120" r="15" fill="#FFFFFF" opacity="0.8" />
+        <rect x="115" y="200" width="26" height="8" rx="4" fill="#FFFFFF" opacity="0.6" />
+        <rect x="105" y="215" width="46" height="6" rx="3" fill="#FFFFFF" opacity="0.4" />
+      </g>
+    </svg>
+  ),
+  gemma: (props: IconProps) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 256 256"
+      {...props}
+    >
+      <defs>
+        <linearGradient id="gemma-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#4285F4" />
+          <stop offset="25%" stopColor="#34A853" />
+          <stop offset="50%" stopColor="#FBBC05" />
+          <stop offset="75%" stopColor="#EA4335" />
+          <stop offset="100%" stopColor="#9C27B0" />
+        </linearGradient>
+        <radialGradient id="gemma-radial" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#4285F4" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#9C27B0" stopOpacity="0.05" />
+        </radialGradient>
+      </defs>
+
+      {/* Background circle */}
+      <circle
+        cx="128"
+        cy="128"
+        r="120"
+        fill="url(#gemma-radial)"
+        stroke="url(#gemma-gradient)"
+        strokeWidth="2"
+        opacity="0.8"
+      />
+
+      {/* Gemma crystal/gem shape */}
+      <g fill="url(#gemma-gradient)" stroke="url(#gemma-gradient)" strokeWidth="1.5">
+        {/* Main diamond/gem shape */}
+        <path
+          d="M128 60 L180 100 L180 156 L128 196 L76 156 L76 100 Z"
+          fill="none"
+          stroke="url(#gemma-gradient)"
+          strokeWidth="3"
+          opacity="0.8"
+        />
+
+        {/* Inner facets */}
+        <path d="M128 60 L128 128 L180 100" fill="none" strokeWidth="2" opacity="0.6" />
+        <path d="M128 60 L128 128 L76 100" fill="none" strokeWidth="2" opacity="0.6" />
+        <path d="M128 196 L128 128 L180 156" fill="none" strokeWidth="2" opacity="0.6" />
+        <path d="M128 196 L128 128 L76 156" fill="none" strokeWidth="2" opacity="0.6" />
+
+        {/* Cross facets */}
+        <path d="M76 100 L180 156" fill="none" strokeWidth="1.5" opacity="0.4" />
+        <path d="M180 100 L76 156" fill="none" strokeWidth="1.5" opacity="0.4" />
+
+        {/* Center point */}
+        <circle cx="128" cy="128" r="4" fill="url(#gemma-gradient)" opacity="0.9" />
+
+        {/* Corner highlights */}
+        <circle cx="128" cy="60" r="3" fill="url(#gemma-gradient)" opacity="0.8" />
+        <circle cx="180" cy="100" r="2.5" fill="url(#gemma-gradient)" opacity="0.7" />
+        <circle cx="180" cy="156" r="2.5" fill="url(#gemma-gradient)" opacity="0.7" />
+        <circle cx="128" cy="196" r="3" fill="url(#gemma-gradient)" opacity="0.8" />
+        <circle cx="76" cy="156" r="2.5" fill="url(#gemma-gradient)" opacity="0.7" />
+        <circle cx="76" cy="100" r="2.5" fill="url(#gemma-gradient)" opacity="0.7" />
+      </g>
+
+      {/* Subtle "G" in the center */}
+      <path
+        d="M118 118 Q118 108 128 108 Q138 108 138 118 L138 128 L133 128 L133 123 L123 123 L123 133 Q123 138 128 138 Q133 138 133 133 L138 133 Q138 143 128 143 Q118 143 118 133 Z"
+        fill="url(#gemma-gradient)"
+        opacity="0.6"
+      />
+    </svg>
+  ),
+  incligen: (props: IconProps) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 100 100"
+      {...props}
+    >
+      <defs>
+        <linearGradient id="incligen-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#3B82F6" />
+          <stop offset="50%" stopColor="#8B5CF6" />
+          <stop offset="100%" stopColor="#06B6D4" />
+        </linearGradient>
+        <radialGradient id="incligen-radial" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.2" />
+          <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.05" />
+        </radialGradient>
+      </defs>
+
+      {/* Background circle with subtle gradient */}
+      <circle
+        cx="50"
+        cy="50"
+        r="48"
+        fill="url(#incligen-radial)"
+        stroke="url(#incligen-gradient)"
+        strokeWidth="1"
+        opacity="0.8"
+      />
+
+      {/* Modern AI symbol - interconnected nodes */}
+      <g fill="url(#incligen-gradient)" stroke="url(#incligen-gradient)">
+        {/* Central core */}
+        <circle cx="50" cy="50" r="3" fill="url(#incligen-gradient)" />
+
+        {/* Primary connections */}
+        <line x1="50" y1="50" x2="35" y2="35" strokeWidth="1.5" opacity="0.8" />
+        <line x1="50" y1="50" x2="65" y2="35" strokeWidth="1.5" opacity="0.8" />
+        <line x1="50" y1="50" x2="35" y2="65" strokeWidth="1.5" opacity="0.8" />
+        <line x1="50" y1="50" x2="65" y2="65" strokeWidth="1.5" opacity="0.8" />
+
+        {/* Secondary connections */}
+        <line x1="35" y1="35" x2="65" y2="35" strokeWidth="1" opacity="0.6" />
+        <line x1="35" y1="65" x2="65" y2="65" strokeWidth="1" opacity="0.6" />
+        <line x1="35" y1="35" x2="35" y2="65" strokeWidth="1" opacity="0.6" />
+        <line x1="65" y1="35" x2="65" y2="65" strokeWidth="1" opacity="0.6" />
+
+        {/* Corner nodes */}
+        <circle cx="35" cy="35" r="2" fill="url(#incligen-gradient)" />
+        <circle cx="65" cy="35" r="2" fill="url(#incligen-gradient)" />
+        <circle cx="35" cy="65" r="2" fill="url(#incligen-gradient)" />
+        <circle cx="65" cy="65" r="2" fill="url(#incligen-gradient)" />
+
+        {/* Outer network nodes */}
+        <circle cx="25" cy="25" r="1.5" fill="url(#incligen-gradient)" opacity="0.7" />
+        <circle cx="75" cy="25" r="1.5" fill="url(#incligen-gradient)" opacity="0.7" />
+        <circle cx="25" cy="75" r="1.5" fill="url(#incligen-gradient)" opacity="0.7" />
+        <circle cx="75" cy="75" r="1.5" fill="url(#incligen-gradient)" opacity="0.7" />
+
+        {/* Connecting outer nodes */}
+        <line x1="35" y1="35" x2="25" y2="25" strokeWidth="1" opacity="0.5" />
+        <line x1="65" y1="35" x2="75" y2="25" strokeWidth="1" opacity="0.5" />
+        <line x1="35" y1="65" x2="25" y2="75" strokeWidth="1" opacity="0.5" />
+        <line x1="65" y1="65" x2="75" y2="75" strokeWidth="1" opacity="0.5" />
+      </g>
+
+      {/* Stylized "I" in the center */}
+      <rect
+        x="47"
+        y="40"
+        width="6"
+        height="20"
+        rx="3"
+        fill="url(#incligen-gradient)"
+      />
+      <circle cx="50" cy="32" r="3" fill="url(#incligen-gradient)" />
+    </svg>
+  ),
+  kimi: (props: IconProps) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 256 256"
+      {...props}
+    >
+      <defs>
+        <linearGradient id="kimi-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#6366F1" />
+          <stop offset="50%" stopColor="#8B5CF6" />
+          <stop offset="100%" stopColor="#A855F7" />
+        </linearGradient>
+        <radialGradient id="kimi-radial" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#6366F1" stopOpacity="0.2" />
+          <stop offset="100%" stopColor="#A855F7" stopOpacity="0.05" />
+        </radialGradient>
+      </defs>
+
+      {/* Background circle */}
+      <circle
+        cx="128"
+        cy="128"
+        r="120"
+        fill="url(#kimi-radial)"
+        stroke="url(#kimi-gradient)"
+        strokeWidth="2"
+        opacity="0.8"
+      />
+
+      {/* Stylized "K" shape */}
+      <g fill="url(#kimi-gradient)" stroke="url(#kimi-gradient)" strokeWidth="2">
+        {/* Vertical line of K */}
+        <rect x="80" y="80" width="8" height="96" rx="4" />
+
+        {/* Upper diagonal of K */}
+        <path
+          d="M88 128 L140 80 L152 88 L100 136 Z"
+          fill="url(#kimi-gradient)"
+        />
+
+        {/* Lower diagonal of K */}
+        <path
+          d="M100 120 L152 168 L140 176 L88 128 Z"
+          fill="url(#kimi-gradient)"
+        />
+      </g>
+
+      {/* Moon/crescent accent (representing "moonshot") */}
+      <path
+        d="M160 100 Q180 110 180 128 Q180 146 160 156 Q170 146 170 128 Q170 110 160 100 Z"
+        fill="url(#kimi-gradient)"
+        opacity="0.6"
+      />
+
+      {/* Small stars/dots for AI/tech feel */}
+      <circle cx="200" cy="80" r="3" fill="url(#kimi-gradient)" opacity="0.7" />
+      <circle cx="60" cy="60" r="2" fill="url(#kimi-gradient)" opacity="0.6" />
+      <circle cx="200" cy="200" r="2.5" fill="url(#kimi-gradient)" opacity="0.8" />
+    </svg>
+  ),
 } as const;
 
 export const arrayIcons = Object.entries(Icons).map(([key, Icon]) => ({
